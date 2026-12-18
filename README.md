@@ -1,6 +1,6 @@
 [![CS2 Demo Tools 首页，点击打开在线复盘](images/home.png)](https://passionyoungz.github.io/CS2-Demo-Tools/)
 
-**[进入在线复盘网站](https://passionyoungz.github.io/CS2-Demo-Tools/)**　·　
+**[点击进入Demo在线复盘网站](https://passionyoungz.github.io/CS2-Demo-Tools/)**　
 
 用电脑端 Chrome 或 Edge 打开已解压的 CS2 比赛录像（`.dem`，最大 1 GiB）。录像在浏览器本地解析，无需上传。
 
