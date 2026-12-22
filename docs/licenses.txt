@@ -2,6 +2,8 @@ CS2 回合复盘 · 第三方许可
 
 CS2 and game map assets belong to their respective owners. This independent tool is not affiliated with Valve.
 
+CS2 Cache radar and overview coordinates via https://github.com/MurkyYT/cs2-map-icons/tree/78dac4dcff3238630d8fd3998ee71c20b50a6b96
+
 Go
 Copyright 2009 The Go Authors.
 
