@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'"><title>CS2 Demo Tools · 3D</title><link rel="stylesheet" href="style.css"><link rel="icon" href="data:,">
+<header hidden></header>
+<main>
+<div class="bar"><h1></h1><span></span><select id="quality" hidden aria-label="3D 画质"><option value="auto">自动画质</option><option value="lite">流畅优先</option></select><nav aria-label="回放视角"><button id="flat">2D 战术图</button><button id="pov">3D 第一视角</button></nav></div>
+<div class="stage"><section>
+<div class="screen">
+<canvas id="world" hidden></canvas><canvas id="radar" width="1024" height="1024"></canvas>
+<div class="tag" id="time"></div><div class="cross" hidden></div>
+<div id="scope" hidden></div><div id="fog"></div><div role="status" id="msg" hidden></div>
+<div id="info"><strong id="name"></strong><div id="health"><b id="hp"></b><meter max="100" min="0"></meter><span id="gun"></span></div></div>
+<div id="notice"></div></div>
+<div class="tools">
+<button id="play">▶ 播放</button><select id="speed" aria-label="播放速度"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select>
+<div class="track"><div id="marks"></div><input id="seek" type="range" aria-label="回合时间" min="0" step="0.1"></div>
+<output id="clock"></output></div></section>
+<div id="fights" hidden>
+<div class="fightHead"><strong>本回合交火</strong><span>提前 3 秒回看</span></div>
+<div id="fightList" role="group" aria-label="选择交火，查看击杀者视角"></div>
+</div></div>
+<footer><select id="round" aria-label="回合"></select><select id="player" aria-label="观察玩家"></select><button id="swap" title="在交火双方之间切换">切到对手</button><button id="prev">‹ 上次击杀</button><button id="next">下次击杀 ›</button><span><kbd>空格</kbd> 播放 / 暂停　<kbd>←</kbd> <kbd>→</kbd> 跳转 1 秒</span></footer>
+<aside hidden></aside>
+<p>视角按 Demo 重建，装备为默认外观。后坐力、光照和烟火为模拟效果，请以比赛记录判断命中。</p>
+</main><script type="module" src="viewer-f3952f930d650825.js"></script></html>
