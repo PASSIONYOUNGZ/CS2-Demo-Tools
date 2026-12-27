@@ -8,10 +8,17 @@ header,button,aside,.screen{user-select:none}
 
 [hidden]{display:none!important}
 
-#scope{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle closest-side,transparent 76%,#06040423 87%,#0009 94%,#030303 97%),linear-gradient(#12100e,#12100e) center/1px 100% no-repeat,linear-gradient(#12100e,#12100e) center/100% 1px no-repeat}
-#scope::after{content:"";position:absolute;inset:0;background:linear-gradient(#111,#111) center/3px 100% no-repeat,linear-gradient(#111,#111) center/100% 3px no-repeat;mask-image:radial-gradient(circle closest-side,transparent 44%,#000 45%)}
+#scope{position:absolute;inset:0;pointer-events:none}
+#scope canvas{display:block;width:100%;height:100%}
 #radar,#info,#time,#notice,#msg{z-index:2}
 #msg{z-index:3}
+.aids{position:absolute;z-index:2;top:calc(3% + 46px);right:2%;display:flex;gap:6px}
+.aids button{display:flex;align-items:center;gap:6px;background:#071119e8;border:1px solid #ffffff38;font-weight:600;font-size:13px;min-height:34px;padding:5px 10px}
+.aids button:hover{background:#172738}
+.aids [aria-pressed=true]{background:#0b2e31f5;border-color:#64e7cf;color:#7effea}
+.aids [aria-pressed=true] kbd{color:#082822;background:#6bf0d5}
+@media(max-width:780px),(max-height:540px){.aids{top:calc(3% + 31px);gap:4px}.aids button{min-height:30px;font-size:12px;padding:4px 7px}}
+@media(pointer:coarse),(max-width:535px){.aids kbd{display:none}}
 #msg[aria-busy]::after{content:"";display:block;margin:9px auto 1px;height:3px;border-radius:4px;background:linear-gradient(90deg,#284846 10%,#6ce6ce,#284846 90%) 0/200% 100%;animation:loadScene 1.35s ease-in-out infinite alternate}
 @keyframes loadScene{to{background-position:100%}}
 @media(prefers-reduced-motion:reduce){#msg[aria-busy]::after{animation:none}}
@@ -28,15 +35,36 @@ header,button,aside,.screen{user-select:none}
 .integrated .tools{border-top:1px solid #2b3842;background:#151e26}
 .integrated footer{margin-top:12px;gap:8px}
 .integrated footer span{color:#a9bbc7}
+@media(min-width:1200px) and (min-height:541px) and (pointer:fine){
+ .integrated footer button[aria-keyshortcuts]::after{content:attr(aria-keyshortcuts);display:inline-block;vertical-align:1px;margin-left:7px;padding:0 4px;border:1px solid #475867;border-radius:4px;color:#b2c6d4;font:600 11px/16px system-ui}
+}
 kbd{color:#d0dee5;background:#1c2832;padding:2px 5px;border:1px solid #364450;border-radius:4px;font:12px system-ui}
 .integrated p{color:#90a4b3;line-height:1.5;margin:12px 0 0}
 #player{min-width:145px;max-width:240px}
 #name,#notice{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-#info{max-width:47%}
+#info{max-width:min(47%,calc(48% - 12px))}
 #notice{max-width:44%}
 #notice:empty{display:none}
 #msg{width:max-content;max-width:85%;line-height:1.65}
+#afterDeath{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;max-width:100%;padding:3px 0}
+#afterDeath strong{flex:1 0 100%;min-width:0;color:#dbe6ea}
+#afterDeath strong,#afterDeath button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#afterDeath button{font-size:13px;min-width:0}
+#afterDeath button span{margin-left:.4em;pointer-events:none}
+#afterDeath #liveAlly{background:#163e3c;color:#88f4df;border-color:#34716c}
+#afterDeath button:is(:hover,:focus-visible){outline:1px solid #8cf3e1;outline-offset:1px}
+@media(max-width:680px),(max-height:460px){
+ #afterDeath{flex-wrap:nowrap;gap:6px}
+ #afterDeath strong{display:none}
+ #msg:has(#afterDeath){width:min(280px,94%);max-width:94%;padding:4px}
+ #afterDeath button{padding:5px 7px;font-size:12px;flex:1 1 0}
+ #afterDeath button span{display:block;margin:2px 0 0;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+}
 #health{white-space:nowrap}
+#gearNote{font-size:12px;line-height:1.35;color:#bad0dd;margin-top:4px;overflow-wrap:anywhere}
+#gearNote button{background:#173d3c;border:1px solid #34716c;color:#8cf3e1;padding:4px 9px;font-size:12px;white-space:normal;max-width:100%}
+#gearNote button:focus-visible{outline:2px solid #7af2d1}
+@media(max-width:700px){#gearNote{font-size:10px;margin-top:2px}#gearNote button{font-size:11px;padding:3px 5px}}
 .tools .track{min-width:66px}
 @media(max-width:780px){
  .integrated main{width:calc(100% - 24px)}
@@ -57,9 +85,12 @@ kbd{color:#d0dee5;background:#1c2832;padding:2px 5px;border:1px solid #364450;bo
  .integrated .track{order:-1;flex:1 0 100%;height:24px;padding:0 2px}
  .integrated output{margin-left:auto;font-size:12px}
  .integrated #msg{font-size:12px}
- .integrated #gun{overflow:hidden;text-overflow:ellipsis}
- .integrated #health{margin-top:2px}
+ .integrated #gun{white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+ .integrated #health{margin-top:2px;gap:5px}
+ .integrated #health meter{width:28px}
+ .integrated #motion{text-wrap:balance}
 }
+@media(max-width:379px){.integrated #health meter{display:none}.integrated #health{gap:5px}}
 @media(max-width:360px){.integrated h1{display:none}.integrated .bar #quality{margin-left:0}.integrated nav{margin-left:auto}}
 @media(max-height:540px) and (orientation:landscape){
  .integrated main{width:min(96vw,calc((100dvh - 108px)*16/9))}
@@ -75,6 +106,10 @@ kbd{color:#d0dee5;background:#1c2832;padding:2px 5px;border:1px solid #364450;bo
 
 #fights{display:flex;flex-direction:column;min-height:0;border:1px solid #2d3a45;border-radius:12px;background:#121b23;overflow:hidden}
 .fightHead{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-bottom:1px solid #283743}
+.fightHead>div{display:flex;gap:3px}
+.fightHead button{padding:5px 9px;border:0;background:transparent;font-size:13px;color:#b4c4d4;font-weight:600}
+.fightHead button[aria-pressed=true]{color:#78ebd6;background:#21403f}
+.fightHead button:hover{background:#264047}
 .fightHead span,#fightList small{font-size:12px;color:#99afbf}
 #fightList{position:relative;overflow:auto;scrollbar-color:#354753 transparent;padding:6px;min-height:0;max-height:320px;color:#98adbb}
 #fightList button{display:grid;grid-template-columns:39px minmax(0,1fr) 13px minmax(0,1fr);gap:3px 4px;align-items:center;width:100%;padding:9px 5px;font-size:13px;text-align:left;border:0;background:none}
@@ -89,6 +124,15 @@ kbd{color:#d0dee5;background:#1c2832;padding:2px 5px;border:1px solid #364450;bo
 .integrated main{display:flex;flex-direction:column}
 .integrated #fights{order:1}
 .integrated p{order:2}
+#actionLog{order:2;line-height:1.6;font-size:13px;color:#a4bcca}
+#actionLog summary{cursor:pointer;width:fit-content;color:#82d9cc;padding:6px 0}
+#actionLog div{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+#actionLog button{font-variant-numeric:tabular-nums;font-size:13px;min-height:34px}
+#actionLog small{font-size:12px}
+#frameHealth{order:3;font-size:13px;color:#96b1c6;line-height:1.7;margin-bottom:8px}
+#frameHealth summary{cursor:pointer;color:#a3c9d5;width:fit-content;padding:5px 0}
+#frameHealth summary:hover{color:#76e8d1}
+#frameHealth output{font-variant-numeric:tabular-nums}
 @media(min-width:1050px) and (min-height:650px){
  .integrated main{--rail:clamp(258px,19vw,326px);width:min(96vw,1980px,calc((100dvh - 222px)*16/9 + var(--rail) + 14px))}
  .integrated .stage{display:grid;grid-template-columns:minmax(0,1fr) var(--rail);grid-template-rows:minmax(0,auto);gap:14px}
@@ -97,7 +141,7 @@ kbd{color:#d0dee5;background:#1c2832;padding:2px 5px;border:1px solid #364450;bo
 }
 @media(max-height:540px) and (orientation:landscape){
  .integrated .stage{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:8px}
- .integrated main{width:min(98vw,calc((100dvh - 108px)*16/9 + 228px))}
+ .integrated main{width:min(98vw,calc((100dvh - 132px)*16/9 + 228px))}
  .integrated #fights{margin-top:0;contain:size}
  .integrated .fightHead{padding:8px;font-size:12px}
  .integrated #fightList button{grid-template-columns:35px minmax(0,1fr) 12px minmax(0,1fr);padding:6px 4px;font-size:12px}
@@ -108,6 +152,75 @@ kbd{color:#d0dee5;background:#1c2832;padding:2px 5px;border:1px solid #364450;bo
 }
 @media(max-width:720px) and (orientation:landscape){
  .integrated .stage{display:contents}
- .integrated main{width:min(96vw,calc((100dvh - 108px)*16/9))}
+ .integrated main{width:min(96vw,max(360px,calc((100dvh - 132px)*16/9)))}
  .integrated #fights{contain:none;margin-top:8px}
 }
+@media(max-height:540px) and (orientation:landscape){
+ .integrated footer{display:grid;grid-template-columns:1fr 1.35fr auto auto auto;gap:4px}
+ .integrated footer>*{min-height:32px;min-width:0;padding:4px}
+ .integrated footer #player{grid-column:auto;width:100%}
+ .integrated footer #round{width:100%}
+}
+
+#fightList.throws button{grid-template-columns:39px minmax(0,1fr) auto;min-height:34px}
+#fightList.throws span{display:flex;gap:5px;align-items:center}
+#fightList.throws span::before{content:'';border-radius:50%;width:7px;height:7px;background:var(--mark)}
+#fightList .smoke{--mark:#70dcff}#fightList .he{--mark:#ff6150}#fightList .fire{--mark:#ff973d}#fightList .flash{--mark:#ffe36d}#fightList .decoy{--mark:#c399ff}
+@media(max-height:540px) and (orientation:landscape){.integrated .fightHead button{padding:4px 7px}}
+#camera{background:#123631;color:#75efd6;font-weight:650;font-size:13px;border-color:#28776d;padding:4px 10px;min-height:32px}
+#camHint{position:absolute;z-index:2;top:3%;left:50%;transform:translateX(-50%);border-radius:6px;padding:8px 13px;background:#071119d9;color:#c2e7ea;font-size:13px;white-space:nowrap;pointer-events:none}
+#motion{color:#b5d2d8;font:550 13px/1.45 system-ui;margin-top:5px;font-variant-numeric:tabular-nums;white-space:pre}
+#world.steer{cursor:grab;touch-action:none}
+#world.steer:active{cursor:grabbing}
+#pad{display:none}
+@media (pointer:coarse){
+ #pad{display:grid;position:absolute;right:2%;bottom:4%;gap:3px;grid-template-columns:repeat(3,32px);z-index:3}
+ #pad button{touch-action:none;background:#0c181edb;padding:0;height:32px}
+ .screen:has(#pad:not([hidden])) #notice{display:none}
+}
+@media(max-width:680px),(max-height:540px){
+ #camera{padding:3px;font-size:12px;max-width:108px}
+ #camHint{max-width:45%;white-space:normal;text-align:center;font-size:10px;padding:3px 5px;line-height:1.25}
+ #motion{font-size:10px;margin-top:1px;white-space:normal}
+ .integrated .bar{gap:4px}
+ .integrated #quality{padding:3px;max-width:88px}
+}
+@media(max-width:450px){.integrated h1{display:none}.integrated #quality{margin-left:0}.integrated nav{margin-left:auto}}
+.cross,#scope{pointer-events:none}
+#throwScope,#throwStudy{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:5px;padding:8px;border-bottom:1px solid #283743}
+#throwScope select,#throwStudy button{width:100%;min-width:0;font-size:12px;padding:6px 3px;text-overflow:ellipsis}
+#throwScope{grid-template-columns:.86fr 1.12fr 1.02fr}
+#throwScope select{padding-inline:1px}
+#savedReview:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:3px;padding:4px 6px;background:#101e27;border-bottom:1px solid #283743;color:#bad6de;font-size:12px;font-variant-numeric:tabular-nums}
+#savedReview button{padding:5px 7px;font-size:12px;color:#6dedda}
+#savedReview button:disabled{opacity:.45;cursor:default}
+#clipReview:not([hidden]){display:flex;align-items:center;gap:3px;padding:5px;background:#132a31;border-bottom:1px solid #2f535a;color:#84f3de;font-size:12px;font-variant-numeric:tabular-nums}
+#clipReview button{padding:5px 6px;min-height:29px;font-size:12px}
+#clipReview span{flex:1;text-align:center;white-space:nowrap}
+#clipReview span::before{content:attr(data-label) " "}
+@media(max-height:540px) and (orientation:landscape){#clipReview span::before{content:none}}
+#clipReview button:disabled{opacity:.45;cursor:default}
+#clipReview button:last-child{font-size:18px;line-height:1;border-color:transparent;background:transparent;color:#bdd0da}
+#throwStudy{padding-top:3px;background:#16252b}
+#throwStudy button{color:#75ebd6;background:#143831;border:1px solid #295a51}
+#throwStudy #saveThrow[aria-pressed=true]{background:#483d20;color:#ffdc87;border-color:#715a2d}
+#fightList.throws time small{display:block;font:10px system-ui;color:#8fc0cc;white-space:nowrap}
+#fightList.throws button:has(time small){grid-template-columns:54px minmax(0,1fr) auto}
+#fightList.throws .loadThrows{display:block;text-align:center;color:#6de1cc;background:#192f34}
+#repeat{border:1px solid #36505a;font-size:12px;padding:5px 7px}
+#repeatBand{position:absolute;top:25%;bottom:25%;background:#57ebc133;border-inline:1px solid #55e0bb;pointer-events:none}
+#throwScope[hidden],#throwStudy[hidden],#repeatBand[hidden]{display:none}
+@media(max-width:1120px){.fightHead{padding:9px 6px}.fightHead button{padding:5px 6px}#throwScope,#throwStudy{padding:5px;gap:3px}}
+@media(max-height:540px) and (orientation:landscape){#throwScope select,#throwStudy button{font-size:11px;min-height:28px}.fightHead{padding-block:4px}}
+/* The live and final stats use the host's scoreboard and its container rules. */
+#viewScores{font-size:13px;white-space:nowrap;padding:5px 10px;height:34px}
+#viewScores:before{content:"Tab";padding:0 4px;margin-right:6px;border:1px solid #526578;border-radius:4px;font:600 11px system-ui;color:#bdd0db}
+#viewBoard{--mint:#53e5cb;--sub:#a7b2c0;--line:#303842;position:fixed;inset:0;width:100%;height:100%;max-height:none;max-width:none;border:0;padding:0;margin:0;background:none;overflow:hidden}
+#viewBoard::backdrop{background:transparent}
+#viewBoard #scorePanel{border-radius:0}
+#viewBoard #scoreRows small{color:inherit;margin:0}
+#viewBoard button{height:auto;font-family:inherit}
+@media(max-width:990px){.integrated .bar span{display:none}}
+@media(max-width:650px){#viewScores:before{display:none}.integrated .bar h1{display:none}}
+@media(max-width:450px){#viewScores{padding:3px 5px;font-size:12px;height:30px}}
+
